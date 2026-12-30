@@ -1,14 +1,12 @@
 # pokemon-yellow-ai
 
-Claude한테 포켓몬 옐로우(한글판)를 시켜보는 프로젝트.
+AI가 포켓몬 옐로우 깨는 거 구경하려고 만든 거.
 
-브라우저에 게임보이가 뜨고, AI가 버튼 누르면서 플레이하는 걸 옆에서 구경할 수 있다. 보다가 답답하면 직접 조작으로 바꿔도 된다.
+실행하면 브라우저에 게임보이가 뜨고 Claude가 알아서 플레이함. 중간에 직접 조작도 가능.
 
-지금은 웅이까지 깼다. 풀베기나 파도타기 같은 필드 기술이 아직 없어서 엔딩은 못 본다.
+아직 웅이까지밖에 못 깼음. 풀베기, 파도타기를 안 만들어서 엔딩까지는 못 감.
 
-## 실행
-
-Python 3.10 이상. (3.14, 윈도우에서만 돌려봤다)
+## 실행 방법
 
 ```
 git clone https://github.com/winning-sushi/pokemon-yellow-ai.git
@@ -16,50 +14,34 @@ cd pokemon-yellow-ai
 pip install -r requirements.txt
 ```
 
-ROM은 저작권 때문에 안 올렸다. 갖고 있는 한글판 `.gb` 파일을 `rom/` 폴더에 넣으면 된다. 파일 이름은 아무거나 괜찮다.
+`rom` 폴더에 한글판 옐로우 `.gb` 파일 넣기. 롬은 저작권 때문에 안 올림, 각자 구해야 함.
 
-그다음 API 키를 넣고 실행.
+API 키 설정하고 실행 (키는 https://platform.claude.com 에서 발급)
 
 ```
-# PowerShell
 $env:ANTHROPIC_API_KEY = "키"
-
-# mac / linux
-export ANTHROPIC_API_KEY="키"
-
 python app/server.py
 ```
 
-http://localhost:8377 로 들어가면 된다. 켜자마자 AI가 플레이를 시작하고, 그때부터 API 요금이 나간다.
+맥이나 리눅스는 첫 줄만 `export ANTHROPIC_API_KEY="키"` 로.
 
-키는 [Claude Console](https://platform.claude.com/)에서 만든다. 키 대신 로그인된 Claude Code가 있으면 그걸 쓴다.
+http://localhost:8377 접속하면 끝. 켜는 순간부터 AI가 돌아서 API 요금 나가니까 주의.
 
-## 옵션
+Claude Code 로그인돼 있으면 키 없어도 됨.
 
-- `--new` : 처음부터 시작. 안 붙이면 마지막 저장에서 이어간다
-- `--no-cli` : AI 없이 켜기. 화면에서 "직접 조작"을 누르면 그냥 에뮬레이터로 쓸 수 있다
-- `POKE_MODEL` : `haiku`(기본), `sonnet`, `opus`
+## 기타
 
-키보드는 방향키, Z(B), X(A), Enter(START), Shift(SELECT). 소리는 4배속까지만 난다.
+- 방향키, X가 A버튼, Z가 B버튼, Enter 스타트, Shift 셀렉트
+- 자동 저장됨. 처음부터 하려면 `python app/server.py --new`
+- AI 없이 그냥 게임만 하려면 `--no-cli` 붙이고 화면에서 직접 조작 누르기
+- 모델은 기본이 haiku. `POKE_MODEL` 환경변수로 sonnet, opus 변경 가능
+- 5배속부터는 소리 안 남
+- 윈도우 + 파이썬 3.14에서만 해봄
 
-## 어떻게 돌아가나
+## 원리
 
-화면만 보여주고 버튼을 고르게 하면 느리고 길도 자주 잃는다. 그래서 역할을 나눴다.
+게임 메모리에서 위치랑 HP 같은 걸 읽어서 화면 캡처랑 같이 AI한테 보냄. AI가 "체육관 가자" 하면 길 찾아서 걸어가는 건 코드가 함. 매 걸음 AI한테 물어보면 너무 느리고 비싸서 이렇게 했음.
 
-- 게임 메모리에서 위치, HP, 파티 같은 걸 읽어서 글로 정리한 다음 화면 캡처랑 같이 AI한테 보낸다
-- AI는 "체육관으로 가", "2번 기술 써" 정도만 정한다
-- 길찾기, 대화 넘기기, 야생 전투는 코드가 한다
+메모리는 읽기만 해서 치트는 아님.
 
-메모리는 읽기만 한다. 레벨이나 돈을 고치는 치트는 없다. 화석 고르기처럼 되돌리기 힘든 건 AI가 화면에서 물어보게 했다.
-
-| 파일 | |
-|---|---|
-| `app/agent.py` | 이동, 전투, 상점 |
-| `app/nav.py` | 길찾기 |
-| `app/brain.py` | AI 호출 |
-| `app/prompt.md` | AI한테 주는 지시문 |
-| `app/emu.py` | 에뮬레이터(PyBoy), 메모리 읽기 |
-| `app/world.py` | ROM에서 맵, 기술 데이터 읽기 |
-| `app/server.py`, `app/index.html` | 화면 |
-
-게임 저작권은 원저작자에게 있고, 이 프로젝트는 닌텐도와 관계없다.
+AI한테 주는 지시문은 `app/prompt.md` 에 있음. 이거 바꾸면 플레이 스타일도 바뀜.
