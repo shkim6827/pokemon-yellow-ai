@@ -14,7 +14,7 @@ cd pokemon-yellow-ai
 pip install -r requirements.txt
 ```
 
-`rom` 폴더에 한글판 옐로우 `.gb` 파일 넣기. 롬은 저작권 때문에 안 올림, 각자 구해야 함.
+포켓몬 옐로우 롬 파일(한글판, `.gb`)은 알아서 구해서 `rom` 폴더에 넣으면 됨.
 
 API 키 설정하고 실행 (키는 https://platform.claude.com 에서 발급)
 
