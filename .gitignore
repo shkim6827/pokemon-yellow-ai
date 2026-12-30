@@ -1,0 +1,17 @@
+# 게임 파일과 플레이 기록은 올리지 않는다
+rom/
+*.gb
+*.gbc
+*.sav
+*.ram
+states/
+rec/
+shots/
+*.log
+__pycache__/
+# 일회성 조사 스크립트
+tools/probe*.py
+tools/boot.py
+tools/snd.py
+tools/insp.py
+tools/brain_test.py

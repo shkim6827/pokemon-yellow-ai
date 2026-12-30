@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포켓몬 옐로우 관전</title>
+<style>
+:root{--bg:#23262f;--panel:#2c303b;--line:#3d4250;--ink:#eceae2;--dim:#a2a6b3;--yel:#f6cf3c;--red:#e2574c;--grn:#63c07a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic",sans-serif}
+main{display:flex;gap:44px;justify-content:center;align-items:flex-start;padding:28px 24px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+/* 본체 */
+.gb{width:400px;height:664px;flex:none;position:relative;background:linear-gradient(100deg,#d3d0c8,#c5c2ba 70%,#b3b0a8);border-radius:14px 14px 74px 14px;box-shadow:inset 0 0 0 2px #dedbd3,inset -5px -7px 9px #918e87,0 22px 44px #0008;color:#2f3a78;user-select:none;touch-action:none}
+.gb:before{content:"";position:absolute;left:0;right:0;top:25px;height:3px;background:#aaa79f;box-shadow:0 1px #e4e1da}
+.gb:after{content:"";position:absolute;left:27px;right:27px;top:0;height:25px;border:solid #aaa79f;border-width:0 3px}
+.lens{position:absolute;left:28px;top:44px;width:344px;height:286px;background:#5d5f70;border-radius:12px 12px 46px 12px;box-shadow:inset 0 2px 5px #0006}
+.lens p{margin:0;position:absolute;top:5px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.6px;color:#c9cad4}
+.lens i{position:absolute;left:12px;top:92px;width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 9px #ff3b30}
+canvas{position:absolute;left:32px;top:25px;width:280px;height:252px;image-rendering:pixelated;background:#9aa57c}
+.name{position:absolute;left:30px;top:338px;font-weight:700;font-size:17px;letter-spacing:-.3px}.name b{font-style:italic;font-size:22px;letter-spacing:0}
+.pad{position:absolute;left:28px;top:404px;width:126px;height:126px}
+.pad button{position:absolute;width:42px;height:42px;background:#24262b;border:0;color:#4a4d55;font-size:15px;padding:0}
+.pad [data-b=up]{left:42px;top:0;border-radius:6px 6px 0 0}.pad [data-b=down]{left:42px;top:84px;border-radius:0 0 6px 6px}
+.pad [data-b=left]{left:0;top:42px;border-radius:6px 0 0 6px}.pad [data-b=right]{left:84px;top:42px;border-radius:0 6px 6px 0}
+.pad span{position:absolute;left:42px;top:42px;width:42px;height:42px;background:radial-gradient(#1a1b1f 35%,#24262b 38%)}
+.ab{position:absolute;right:24px;top:412px;width:148px;height:92px;transform:rotate(-24deg)}
+.ab button{position:absolute;top:18px;width:58px;height:58px;border-radius:50%;border:0;background:radial-gradient(circle at 38% 32%,#b63a6c,#8d1f4e);color:transparent;box-shadow:0 4px 5px #0006}
+.ab [data-b=b]{left:4px}.ab [data-b=a]{right:4px}.ab em{position:absolute;top:78px;font-style:normal;font-weight:700}.ab em:nth-of-type(1){left:27px}.ab em:nth-of-type(2){right:27px}
+.ss{position:absolute;left:112px;top:560px;display:flex;gap:18px}.ss div{text-align:center;font-size:11px;font-weight:700;transform:rotate(-24deg)}
+.ss button{display:block;width:54px;height:14px;border-radius:8px;border:0;background:#85838a;box-shadow:0 2px 3px #0006;margin-bottom:4px}
+.spk{position:absolute;right:22px;bottom:30px;display:flex;gap:10px;transform:rotate(-24deg)}.spk s{width:7px;height:66px;border-radius:5px;background:#97948d;box-shadow:inset 2px 1px 2px #0007}
+.gb button.on{filter:brightness(1.75);transform:translateY(2px);box-shadow:none}.ab button.on{filter:brightness(1.4)}
+/* 관전 */
+.side{flex:1;min-width:330px;max-width:600px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar button,.ask button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 13px}
+.bar button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#2a2300;font-weight:700}.bar span{color:var(--dim);margin-left:auto;font-size:13px}
+.think{font-size:21px;line-height:1.5;margin:0;min-height:63px;text-wrap:pretty}.goal{margin:0;color:var(--yel)}.sub{margin:0;color:var(--dim);font-size:13px}
+.ask{background:var(--yel);color:#2a2300;border-radius:12px;padding:16px 18px}.ask[hidden]{display:none}.ask p{margin:0 0 12px;font-weight:700;font-size:17px}.ask div{display:flex;gap:8px;flex-wrap:wrap}.ask button{background:#fff8dc;border-color:#b59312}
+.ask form{display:flex;gap:8px;margin-top:10px}.ask input{flex:1;min-width:0;font:inherit;padding:7px 10px;border:1px solid #b59312;border-radius:8px;background:#fffdf3;color:#2a2300}
+.party{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}.mon{font-size:14px}.mon div{height:7px;border-radius:4px;background:#171920;overflow:hidden;margin-top:3px}.mon div u{display:block;height:100%;background:var(--grn)}.mon small{color:var(--dim)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:#737887}.badges b{color:var(--yel)}
+.log{height:232px;overflow:auto;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px}.log p{margin:0 0 5px;overflow-wrap:anywhere}.log time{color:#737887;margin-right:8px}.log .달성{color:var(--yel);font-weight:700}.log .결과,.log .이동{color:var(--dim)}.log .오류{color:var(--red)}
+@media(max-width:460px){main{padding:12px 0}.side{padding:0 16px;min-width:0;width:100%}.gb{zoom:.92}}
+</style>
+<main>
+<section class="gb" aria-label="게임보이">
+ <div class="lens"><p>포켓몬스터 옐로우</p><i></i><canvas id="c" width="160" height="144"></canvas></div>
+ <div class="name"><b>GAME BOY</b></div>
+ <div class="pad"><span></span><button data-b="up" aria-label="위">▲</button><button data-b="down" aria-label="아래">▼</button><button data-b="left" aria-label="왼쪽">◀</button><button data-b="right" aria-label="오른쪽">▶</button></div>
+ <div class="ab"><button data-b="b" aria-label="B"></button><button data-b="a" aria-label="A"></button><em>B</em><em>A</em></div>
+ <div class="ss"><div><button data-b="select" aria-label="SELECT"></button>SELECT</div><div><button data-b="start" aria-label="START"></button>START</div></div>
+ <div class="spk"><s></s><s></s><s></s><s></s><s></s><s></s></div>
+</section>
+<section class="side">
+ <div class="bar"><button id="ai">AI 플레이</button><button id="hu">직접 조작</button><button id="pa">일시정지</button><button id="so" aria-pressed="false">소리 켜기</button><button data-s="1">1배</button><button data-s="3">3배</button><button data-s="8">8배</button><button data-s="0">최대</button><span id="brain"></span></div>
+ <div class="ask" id="ask" hidden><p id="q"></p><div id="opts"></div><form id="f"><input id="free" aria-label="직접 답하기" placeholder="직접 답하기"><button>보내기</button></form></div>
+ <div><p class="goal" id="goal"></p><p class="think" id="think" aria-live="polite"></p><p class="sub" id="sub"></p></div>
+ <div class="party" id="party"></div><div class="badges" id="badges"></div><div class="log" id="log"></div>
+ <p class="sub">직접 조작 키: 방향키, Z = B, X = A, Enter = START, Shift = SELECT</p>
+</section></main>
+<script>
+const $=i=>document.getElementById(i),ctx=$('c').getContext('2d'),img=ctx.createImageData(160,144);let w,st={},lastLog='',lastQ='';
+const send=o=>w&&w.readyState==1&&w.send(JSON.stringify(o));
+const B=['회색','블루','오렌지','무지개','핑크','골드','진홍','그린'],btns=[...document.querySelectorAll('[data-b]')],mine=new Set();
+function paint(){btns.forEach(b=>b.classList.toggle('on',mine.has(b.dataset.b)||(st.held||[]).includes(b.dataset.b)))}
+function conn(){w=new WebSocket(`ws://${location.host}/`);w.binaryType='arraybuffer';w.onclose=()=>{$('brain').textContent='서버 연결 끊김';setTimeout(conn,1500)};
+ w.onmessage=e=>{if(typeof e.data!='string'){if(e.data.byteLength!=92160)return sound(new Int8Array(e.data,1));img.data.set(new Uint8Array(e.data));for(let i=3;i<img.data.length;i+=4)img.data[i]=255;ctx.putImageData(img,0,0);return}st=JSON.parse(e.data);render()}}
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+function render(){paint();const p=(i,v)=>$(i).setAttribute('aria-pressed',v);p('ai',st.mode=='ai');p('hu',st.mode=='human');p('pa',st.paused);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',st.speed==+b.dataset.s));
+ $('brain').textContent=st.mode=='human'?'직접 조작 중':st.brain;$('goal').textContent=st.goal;$('think').textContent=st.thought;$('sub').textContent=`${st.map} (${st.x}, ${st.y}) · ${st.money}원 · 판단 ${st.decisions}회 ${st.activity?'· '+st.activity:''}`;
+ $('party').replaceChildren(...st.party.map(m=>{const d=el('div','mon'),b=el('div'),u=el('u');const r=m.maxhp?m.hp/m.maxhp:0;u.style.width=r*100+'%';if(r<.5)u.style.background=r<.2?'var(--red)':'var(--yel)';b.append(u);d.append(el('span','',m.name+' '),el('small','',`Lv${m.level} ${m.hp}/${m.maxhp}`),b);return d}));
+ $('badges').replaceChildren(...B.map((n,i)=>el(st.badges>>i&1?'b':'span','',n)));
+ const k=JSON.stringify(st.log.at(-1))+st.log.length;if(k!=lastLog){lastLog=k;const L=$('log'),end=L.scrollHeight-L.scrollTop-L.clientHeight<40;L.replaceChildren(...st.log.map(l=>{const q=el('p',l.kind);q.append(el('time','',l.t),l.text);return q}));if(end)L.scrollTop=1e9}
+ const q=st.question?JSON.stringify(st.question):'';if(q!=lastQ){lastQ=q;$('ask').hidden=!q;if(q){$('q').textContent=st.question.question;$('free').value='';$('opts').replaceChildren(...st.question.options.map(o=>{const b=el('button','',o);b.onclick=()=>send({t:'answer',v:o});return b}))}}}
+let ac,gain,next=0,on=true;
+function sound(d){if(!ac||ac.state!='running'||!on)return;const n=d.length>>1;if(!n)return;const b=ac.createBuffer(2,n,48000),l=b.getChannelData(0),r=b.getChannelData(1);
+ for(let i=0;i<n;i++){l[i]=d[2*i]/128;r[i]=d[2*i+1]/128}const t=ac.currentTime;if(next<t+.01)next=t+.07;if(next>t+.35)return;const s=ac.createBufferSource();s.buffer=b;s.connect(gain);s.start(next);next+=n/48000}
+function mark(){const v=on&&ac&&ac.state=='running';$('so').setAttribute('aria-pressed',!!v);$('so').textContent=v?'소리 켜짐':'소리 켜기'}
+function wake(){if(!ac){ac=new AudioContext({sampleRate:48000});gain=ac.createGain();gain.gain.value=1.8;gain.connect(ac.destination);ac.onstatechange=mark}return ac.resume().then(mark)}
+$('so').onclick=e=>{e.stopPropagation();if(ac&&ac.state=='running'&&on){on=false;mark()}else{on=true;wake()}};
+addEventListener('pointerdown',e=>{if(on&&e.target.id!='so')wake()});addEventListener('keydown',()=>{if(on)wake()});
+$('f').onsubmit=e=>{e.preventDefault();const v=$('free').value.trim();if(v)send({t:'answer',v})};
+$('ai').onclick=()=>send({t:'mode',v:'ai'});$('hu').onclick=()=>send({t:'mode',v:'human'});$('pa').onclick=()=>send({t:'pause',v:!st.paused});document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>send({t:'speed',v:+b.dataset.s}));
+const set=(b,d)=>{if(st.mode!='human'&&d)return;if(d==mine.has(b))return;d?mine.add(b):mine.delete(b);send({t:'input',b,d});paint()};
+btns.forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);set(b.dataset.b,true)};b.onpointerup=b.onpointercancel=()=>set(b.dataset.b,false)});
+const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyZ:'b',KeyX:'a',Enter:'start',ShiftLeft:'select',ShiftRight:'select'};
+for(const[t,d]of[['keydown',true],['keyup',false]])addEventListener(t,e=>{const b=K[e.code];if(!b||st.mode!='human'||e.target.tagName=='INPUT')return;e.preventDefault();if(!e.repeat)set(b,d)});
+addEventListener('blur',()=>[...mine].forEach(b=>set(b,false)));conn();
+</script></html>

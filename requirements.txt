@@ -1,0 +1,4 @@
+pyboy==2.9.1
+numpy
+pillow
+websockets>=15
