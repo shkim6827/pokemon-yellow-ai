@@ -1,5 +1,7 @@
 # 게임 파일과 플레이 기록은 올리지 않는다
-rom/
+rom/*
+!rom/.gitignore
+!rom/README.md
 *.gb
 *.gbc
 *.sav

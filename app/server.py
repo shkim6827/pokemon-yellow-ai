@@ -5,9 +5,10 @@ from websockets.http11 import Response
 from websockets.datastructures import Headers
 import world as W
 from emu import Emu, Takeover, BTN
-from brain import Brain
+from brain import Brain, setup
 from agent import Agent, BADGES
 PORT = 8377
+MODE = '없음' if '--no-cli' in sys.argv else setup()
 e = Emu(); brain = Brain(); ag = Agent(e, brain); cmds = []
 if '--no-cli' in sys.argv: brain.use_cli = False
 
@@ -80,5 +81,5 @@ def http_(conn, req):
 async def main():
     threading.Thread(target=game, daemon=True).start()
     async with serve(ws, '127.0.0.1', PORT, process_request=http_, origins=[f'http://localhost:{PORT}', f'http://127.0.0.1:{PORT}', None], max_queue=64):
-        print(f'http://localhost:{PORT}', flush=True); await asyncio.Future()
+        print(f'AI 연결: {MODE}\nhttp://localhost:{PORT}', flush=True); await asyncio.Future()
 asyncio.run(main())

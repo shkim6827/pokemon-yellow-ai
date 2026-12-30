@@ -2,7 +2,12 @@
 from pathlib import Path
 from collections import deque
 ROOT = Path(__file__).resolve().parent.parent
-ROM = (ROOT / 'rom' / 'yellow_kr.gb').read_bytes()
+(ROOT / 'rom').mkdir(exist_ok=True)
+def _find_rom():
+    for p in sorted((ROOT / 'rom').glob('*.gb')):
+        if p.read_bytes()[0x134:0x142] == b'POKEMON YELAPS': return p
+    raise SystemExit(f"한글판 포켓몬 옐로우 ROM을 찾지 못했습니다. 본인이 가진 .gb 파일을 {ROOT / 'rom'} 폴더에 넣어주세요.")
+ROM_PATH = _find_rom(); ROM = ROM_PATH.read_bytes()
 off = lambda bank, ptr: ptr if ptr < 0x4000 else bank * 0x4000 + (ptr & 0x3FFF)
 r16 = lambda o: ROM[o] | ROM[o + 1] << 8
 

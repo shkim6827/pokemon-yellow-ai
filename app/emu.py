@@ -11,7 +11,7 @@ class Takeover(Exception): pass
 
 class Emu:
     def __init__(self):
-        self.pb = PyBoy(str(ROOT / 'rom/yellow_kr.gb'), window='null', sound_emulated=True, sound_volume=100)
+        self.pb = PyBoy(str(W.ROM_PATH), window='null', sound_emulated=True, sound_volume=100)
         self.pb.set_emulation_speed(0)
         self.m = self.pb.memory
         self.mode = 'ai'; self.speed = 3.0; self.paused = False
